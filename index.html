@@ -593,7 +593,7 @@
                 <strong>Invisible Signals</strong>
                 <a href="mailto:seirynx@mailfence.com">contact</a>
                 <div class="schedule-note">
-                    <div>Next broadcast: Thursday 26.11.2026 at 16:30 (London)</div>
+                    <div id="nextBroadcastDate">Next broadcast: Thursday 26.11.2026 at 16:30 (London)</div>
                     <div class="countdown" id="countdownTimer">--d --h --m --s</div>
                 </div>
                 <a href="/sound" class="resonance-mobile-link" id="waitingRoomBtn">Waiting Room</a>
@@ -953,17 +953,106 @@
         });
     }
 
-        // ========== COUNTDOWN TIMER ==========
+    // ========== COUNTDOWN TIMER — 4th Thursday of every month, 16:30 London ==========
+    const SHOW_HOUR = 16;
+    const SHOW_MINUTE = 30;
+    const SHOW_DURATION_MS = 60 * 60 * 1000; // assume 1h broadcast – adjust if needed
+
+    // Returns how far ahead of UTC London is at a given instant (0 in winter, +1h in BST)
+    function getLondonOffsetMs(date) {
+        const dtf = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hourCycle: 'h23'
+        });
+        const p = {};
+        for (const { type, value } of dtf.formatToParts(date)) p[type] = value;
+        const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+        return asUTC - Math.floor(date.getTime() / 1000) * 1000;
+    }
+
+    // Convert a London wall-clock time into a real UTC timestamp
+    function londonWallToUTC(y, m, d, h, min) {
+        const naive = Date.UTC(y, m, d, h, min, 0);
+        let ts = naive;
+        for (let i = 0; i < 3; i++) {
+            ts = naive - getLondonOffsetMs(new Date(ts));
+        }
+        return ts;
+    }
+
+    // Day-of-month of the 4th Thursday (month is 0-indexed)
+    function fourthThursdayDay(year, month) {
+        const firstDow = new Date(Date.UTC(year, month, 1)).getUTCDay(); // 4 = Thursday
+        const firstThursday = 1 + ((4 - firstDow + 7) % 7);
+        return firstThursday + 21;
+    }
+
+    function broadcastStartUTC(year, month) {
+        const day = fourthThursdayDay(year, month);
+        return londonWallToUTC(year, month, day, SHOW_HOUR, SHOW_MINUTE);
+    }
+
+    function nextBroadcastUTC(nowMs) {
+        const londonNow = new Date(nowMs + getLondonOffsetMs(new Date(nowMs)));
+        let y = londonNow.getUTCFullYear();
+        let m = londonNow.getUTCMonth();
+        for (let i = 0; i < 14; i++) {
+            const ts = broadcastStartUTC(y, m);
+            if (ts > nowMs) return ts;
+            if (++m > 11) { m = 0; y++; }
+        }
+        return null;
+    }
+
+    function previousBroadcastUTC(nowMs) {
+        const londonNow = new Date(nowMs + getLondonOffsetMs(new Date(nowMs)));
+        let y = londonNow.getUTCFullYear();
+        let m = londonNow.getUTCMonth();
+        for (let i = 0; i < 14; i++) {
+            const ts = broadcastStartUTC(y, m);
+            if (ts <= nowMs) return ts;
+            if (--m < 0) { m = 11; y--; }
+        }
+        return null;
+    }
+
+    // "Thursday 26.11.2026 at 16:30 (London)"
+    function formatBroadcastDate(ts) {
+        const d = new Date(ts);
+        const weekday = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London', weekday: 'long'
+        }).format(d);
+        const p = {};
+        const dtf = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/London',
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        });
+        for (const { type, value } of dtf.formatToParts(d)) p[type] = value;
+        return `${weekday} ${p.day}.${p.month}.${p.year} at ${p.hour}:${p.minute} (London)`;
+    }
+
     function updateCountdown() {
-        const targetDate = new Date('2026-11-26T16:30:00+00:00');
-        const now = new Date();
-        const diff = targetDate - now;
         const countdownElement = document.getElementById('countdownTimer');
         if (!countdownElement) return;
-        if (diff <= 0) {
-            countdownElement.textContent = "On air now!";
+
+        const now = Date.now();
+        const target = nextBroadcastUTC(now);
+        if (!target) return;
+
+        const dateLabel = document.getElementById('nextBroadcastDate');
+        if (dateLabel) dateLabel.textContent = 'Next broadcast: ' + formatBroadcastDate(target);
+
+        // Live window: still show "On air now!" for the duration of the broadcast
+        const prev = previousBroadcastUTC(now);
+        if (prev !== null && now < prev + SHOW_DURATION_MS) {
+            countdownElement.textContent = 'On air now!';
             return;
         }
+
+        const diff = target - now;
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -971,10 +1060,9 @@
         countdownElement.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
-    // ✅ START THE COUNTDOWN
-    updateCountdown();                 // show immediately
-    setInterval(updateCountdown, 1000); // update every second
-    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     // ========== MOVABLE POPUP PLAYER ==========
     const popup = document.getElementById('resonancePopup');
     const popupHeaderDrag = document.getElementById('popupHeader');
