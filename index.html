@@ -496,6 +496,62 @@
             .marquee-content { animation-duration: 30s; }
         }
 
+        /* ---------- SOUNDCLOUD EMBED ---------- */
+        .soundcloud-embed {
+            margin-top: 1.5rem;
+            border: 1px solid rgba(154, 252, 151, 0.55);
+            background: transparent;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .soundcloud-embed iframe {
+            display: block;
+            width: 100%;
+            border: 0;
+            background: transparent;
+        }
+        body.light-bg .soundcloud-embed {
+            border-color: #2c2c2c;
+        }
+
+        /* Restyled SoundCloud attribution line */
+        .sc-attribution {
+            font-family: 'Monument Grotesk Variable', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.037em;
+            line-height: 1.4;
+            padding: 0.5rem 0.7rem 0.6rem;
+            color: rgba(255, 255, 255, 0.45);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-top: 1px solid rgba(154, 252, 151, 0.25);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .sc-attribution a {
+            color: rgba(255, 255, 255, 0.55) !important;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+            transition: opacity 0.2s ease;
+        }
+        .sc-attribution a:hover {
+            opacity: 0.7;
+        }
+        body.light-bg .sc-attribution {
+            color: rgba(0, 0, 0, 0.45);
+            border-top-color: rgba(0, 0, 0, 0.15);
+        }
+        body.light-bg .sc-attribution a {
+            color: rgba(0, 0, 0, 0.6) !important;
+            border-bottom-color: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Dark mode: invert the white SoundCloud player so it sits on the dark bg.
+           invert + hue-rotate(180deg) keeps the green accent green. */
+        body:not(.light-bg) .soundcloud-embed iframe {
+            filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.95);
+        }
+
         /* ---------- LIGHTBOX ---------- */
         .episode-desc img {
             cursor: zoom-in;
@@ -734,8 +790,37 @@
         <div class="episode-grid">
             <div class="episode-title-left">Episode 06</div>
             <div class="episode-desc">
-                <div class="bodycopy-2">Details for this episode will be announced soon.</div>
-                <div class="grey-caption" style="margin-top: 1rem;">Coming 2026</div>
+                <div class="bodycopy-2">
+                    <p style="margin-bottom: 1.5em;">
+                        I initially wanted to explore what being together sounds like, moving away from the familiar sounds we associate with Christmas and towards other experiences of gathering and celebration. In the process, I found myself listening to recordings of Chinese kitchens, restaurants and takeaways, sounds that are particularly familiar to me. My mum left Hong Kong to come to the UK in search of a better life, working in the restaurant and takeaway business. For many of her generation, migration involved long periods of separation from their families, working to support children and relatives back home in the hope of eventually being reunited. Much of my understanding of community growing up came from witnessing how people who arrived in similar circumstances supported one another. Our parents often didn’t have access to the same opportunities they were able to offer us.
+                    </p>
+
+                    <p style="margin-bottom: 1.5em;">
+                        This edition also grew out of recent reflections on anti-Asian racism and how easily the grief and anger of marginalised communities can be politically mobilised to deepen divisions between them. I’ve been thinking about the importance of remembering our shared struggles and the relationships that have enabled communities to sustain one another. Through a montage of environmental recordings, fragments of Hong Kong cinema and music that accompanied a generation of migrants, Invisible Signals listens to the relationship between labour, migration, cultural memory and being together. On an evening associated with gathering around a table, it also brings attention to those working behind the kitchen doors, whose labour makes these gatherings possible.
+                    </p>
+
+                    <p>
+                        Sending warmth to those spending time together and to those who are apart. Wherever you are and however you’re spending this time, I hope these sounds keep you company.
+                    </p>
+                </div>
+
+                <!-- SoundCloud embed -->
+                <div class="soundcloud-embed">
+                    <iframe width="100%" height="166" scrolling="no" frameborder="no"
+                        allow="autoplay; encrypted-media"
+                        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2463462885&color=%239afc97&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+                    </iframe>
+                    <div class="sc-attribution">
+                        <a href="https://soundcloud.com/florence_to" target="_blank" rel="noopener noreferrer">Florence To</a> · <a href="https://soundcloud.com/florence_to/invisible-signals-24-december" target="_blank" rel="noopener noreferrer">Invisible Signals – 24 December 2026</a>
+                    </div>
+                </div>
+
+                <!-- Side-by-side images -->
+                <div style="display: flex; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap;">
+                    <img src="images/episode_06.gif" alt="Episode 06 visual" style="flex: 1; min-width: 150px; max-width: calc(50% - 0.75rem); height: auto; border-radius: 0px;">
+                    <img src="images/IS_Track_List_06.png" alt="Episode 06 track list" style="flex: 1; min-width: 150px; max-width: calc(50% - 0.75rem); height: auto; border-radius: 0px;">
+                </div>
+                <div style="margin-top: 1.5rem;"><span class="grey-caption"></span></div>
             </div>
         </div>
     </section>
