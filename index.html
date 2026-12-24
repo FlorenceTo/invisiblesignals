@@ -500,18 +500,30 @@
         .soundcloud-embed {
             margin-top: 1.5rem;
             border: 1px solid rgba(154, 252, 151, 0.55);
-            background: transparent;
+            background: #ffffff;
             overflow: hidden;
-            transition: border-color 0.2s ease;
+            line-height: 0;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
         .soundcloud-embed iframe {
             display: block;
             width: 100%;
+            height: 166px;
             border: 0;
-            background: transparent;
+            background: #ffffff;
         }
         body.light-bg .soundcloud-embed {
             border-color: #2c2c2c;
+        }
+
+        /* Dark mode: invert the white player and match the wrapper bg so the
+           player no longer looks cropped against the dark page. */
+        body:not(.light-bg) .soundcloud-embed {
+            background: #000000;
+        }
+        body:not(.light-bg) .soundcloud-embed iframe {
+            filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.95);
+            background: #ffffff;
         }
 
         /* Restyled SoundCloud attribution line */
@@ -526,6 +538,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
             border-top: 1px solid rgba(154, 252, 151, 0.25);
+            background: transparent;
             transition: color 0.2s ease, border-color 0.2s ease;
         }
         .sc-attribution a {
@@ -544,12 +557,6 @@
         body.light-bg .sc-attribution a {
             color: rgba(0, 0, 0, 0.6) !important;
             border-bottom-color: rgba(0, 0, 0, 0.3);
-        }
-
-        /* Dark mode: invert the white SoundCloud player so it sits on the dark bg.
-           invert + hue-rotate(180deg) keeps the green accent green. */
-        body:not(.light-bg) .soundcloud-embed iframe {
-            filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.95);
         }
 
         /* ---------- LIGHTBOX ---------- */
@@ -818,7 +825,7 @@
                 <!-- Side-by-side images -->
                 <div style="display: flex; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap;">
                     <img src="images/episode_06.gif" alt="Episode 06 visual" style="flex: 1; min-width: 150px; max-width: calc(50% - 0.75rem); height: auto; border-radius: 0px;">
-                    <img src="images/IS_Track_List_06.png" alt="Episode 06 track list" style="flex: 1; min-width: 150px; max-width: calc(50% - 0.75rem); height: auto; border-radius: 0px;">
+                    <img src="images/IS_Track_List_06.PNG" alt="Episode 06 track list" style="flex: 1; min-width: 150px; max-width: calc(50% - 0.75rem); height: auto; border-radius: 0px;">
                 </div>
                 <div style="margin-top: 1.5rem;"><span class="grey-caption"></span></div>
             </div>
