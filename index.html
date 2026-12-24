@@ -497,66 +497,18 @@
         }
 
         /* ---------- SOUNDCLOUD EMBED ---------- */
-        .soundcloud-embed {
-            margin-top: 1.5rem;
-            border: 1px solid rgba(154, 252, 151, 0.55);
-            background: #ffffff;
-            overflow: hidden;
-            line-height: 0;
-            transition: border-color 0.2s ease, background-color 0.2s ease;
-        }
-        .soundcloud-embed iframe {
+        .soundcloud-frame {
             display: block;
             width: 100%;
             height: 166px;
+            margin-top: 1.5rem;
             border: 0;
             background: #ffffff;
         }
-        body.light-bg .soundcloud-embed {
-            border-color: #2c2c2c;
-        }
-
-        /* Dark mode: invert the white player and match the wrapper bg so the
-           player no longer looks cropped against the dark page. */
-        body:not(.light-bg) .soundcloud-embed {
-            background: #000000;
-        }
-        body:not(.light-bg) .soundcloud-embed iframe {
+        /* Dark mode: invert the white player so it blends with the dark page.
+           invert + hue-rotate(180deg) keeps the green waveform green. */
+        body:not(.light-bg) .soundcloud-frame {
             filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.95);
-            background: #ffffff;
-        }
-
-        /* Restyled SoundCloud attribution line */
-        .sc-attribution {
-            font-family: 'Monument Grotesk Variable', monospace;
-            font-size: 0.65rem;
-            letter-spacing: 0.037em;
-            line-height: 1.4;
-            padding: 0.5rem 0.7rem 0.6rem;
-            color: rgba(255, 255, 255, 0.45);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            border-top: 1px solid rgba(154, 252, 151, 0.25);
-            background: transparent;
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-        .sc-attribution a {
-            color: rgba(255, 255, 255, 0.55) !important;
-            text-decoration: none;
-            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
-            transition: opacity 0.2s ease;
-        }
-        .sc-attribution a:hover {
-            opacity: 0.7;
-        }
-        body.light-bg .sc-attribution {
-            color: rgba(0, 0, 0, 0.45);
-            border-top-color: rgba(0, 0, 0, 0.15);
-        }
-        body.light-bg .sc-attribution a {
-            color: rgba(0, 0, 0, 0.6) !important;
-            border-bottom-color: rgba(0, 0, 0, 0.3);
         }
 
         /* ---------- LIGHTBOX ---------- */
@@ -812,15 +764,10 @@
                 </div>
 
                 <!-- SoundCloud embed -->
-                <div class="soundcloud-embed">
-                    <iframe width="100%" height="166" scrolling="no" frameborder="no"
-                        allow="autoplay; encrypted-media"
-                        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2463462885&color=%239afc97&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
-                    </iframe>
-                    <div class="sc-attribution">
-                        <a href="https://soundcloud.com/florence_to" target="_blank" rel="noopener noreferrer">Florence To</a> · <a href="https://soundcloud.com/florence_to/invisible-signals-24-december" target="_blank" rel="noopener noreferrer">Invisible Signals – 24 December 2026</a>
-                    </div>
-                </div>
+                <iframe class="soundcloud-frame" width="100%" height="166" scrolling="no" frameborder="no"
+                    allow="autoplay; encrypted-media"
+                    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A2463462885&color=%239afc97&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false">
+                </iframe>
 
                 <!-- Side-by-side images -->
                 <div style="display: flex; gap: 1.5rem; margin: 1.5rem 0; flex-wrap: wrap;">
